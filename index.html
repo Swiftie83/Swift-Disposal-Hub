@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Swift Dispo Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    /* BATMAN THEME (Default Dark Mode) */
+    --bg-main: #0B0F19; /* Gotham Shadow Black */
+    --bg-surface: #1E293B; /* Utility Belt Dark Grey */
+    --border-color: #334155;
+    --text-primary: #F8FAFC;
+    --text-muted: #94A3B8;
+    --accent-color: #38BDF8; /* Ice-Blue Neon / High-Tech Tech Blue */
+    --accent-hover: #0EA5E9;
+    --card-shadow: rgba(0, 0, 0, 0.6);
+    --input-bg: #0B0F19;
+    --logo-bg: #38BDF8;
+    --logo-text: #0B0F19;
+}
+
+[data-theme="superman"] {
+    /* SUPERMAN THEME (Light Mode) */
+    --bg-main: #F4F6FA; /* Solitude Sky Tint */
+    --bg-surface: #FFFFFF; /* Pure Clean Light */
+    --border-color: #CBD5E1; 
+    --text-primary: #000000; /* Crisp Black Text for Readability */
+    --text-muted: #1F2937; /* Dark Slate Black for subtext */
+    --accent-color: #DC2626; /* Heroic Cape Red */
+    --accent-hover: #B91C1C;
+    --card-shadow: rgba(30, 58, 138, 0.1);
+    --input-bg: #F8FAFC;
+    --logo-bg: #1E3A8A; /* Metropolis Deep Blue for Badge */
+    --logo-text: #FFFFFF;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+body{
+    font-family:'Inter',sans-serif;
+    background: var(--bg-main);
+    color: var(--text-primary);
+}
+
+.header{
+    background: var(--bg-surface);
+    border-bottom:3px solid var(--accent-color);
+    padding:14px 30px;
+    position:sticky;
+    top:0;
+    z-index:100;
+    box-shadow: 0 4px 20px var(--card-shadow);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:14px;
+}
+
+.logo-badge {
+    background: var(--logo-bg);
+    color: var(--logo-text);
+    font-size: 22px;
+    font-weight: 900;
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+}
+
+.logo h1{
+    font-size:24px;
+    font-weight:800;
+    letter-spacing: 0.5px;
+    color: var(--text-primary);
+}
+
+.theme-toggle-btn {
+    background: var(--bg-main);
+    color: var(--text-primary);
+    border: 2px solid var(--accent-color);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 800;
+    font-size: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.theme-toggle-btn:hover {
+    background: var(--accent-color);
+    color: var(--logo-text);
+}
+
+[data-theme="superman"] .theme-toggle-btn:hover {
+    color: #FFFFFF;
+}
+
+.container{
+    display:flex;
+    min-height:calc(100vh - 79px);
+}
+
+.sidebar{
+    width:320px;
+    background: var(--bg-surface);
+    border-right:1px solid var(--border-color);
+    padding:20px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.sidebar-nav {
+    flex: 1;
+}
+
+.tab-btn{
+    width:100%;
+    text-align:left;
+    padding:12px 16px;
+    border:none;
+    background:none;
+    border-radius:8px;
+    margin-bottom:6px;
+    cursor:pointer;
+    font-size:14px;
+    font-weight:700;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.tab-btn:hover{
+    background: rgba(148, 163, 184, 0.1);
+    color: var(--text-primary);
+}
+
+.tab-btn.active{
+    background: var(--accent-color);
+    color: var(--logo-text);
+}
+
+[data-theme="superman"] .tab-btn.active {
+    color: #FFFFFF;
+}
+
+.sidebar-section-title {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--accent-color);
+    margin: 15px 0 8px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 1px dashed var(--border-color);
+    padding-bottom: 4px;
+}
+
+.quick-notes-container {
+    padding-top: 10px;
+}
+
+.notes-textarea {
+    width: 100%;
+    min-height: 90px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 10px;
+    font-size: 13px;
+    background: var(--input-bg);
+    color: var(--text-primary);
+    resize: none;
+    outline: none;
+    font-weight: 600;
+}
+
+.notes-textarea:focus {
+    border-color: var(--accent-color);
+}
+
+.notes-btn {
+    width: 100%;
+    background: var(--accent-color);
+    color: var(--logo-text);
+    border: none;
+    padding: 10px;
+    border-radius: 6px;
+    font-weight: 800;
+    font-size: 11px;
+    text-transform: uppercase;
+    cursor: pointer;
+    margin-top: 6px;
+}
+
+[data-theme="superman"] .notes-btn {
+    color: #FFFFFF;
+}
+
+.notes-btn:hover {
+    background: var(--accent-hover);
+}
+
+.link-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.link-btn {
+    display: block;
+    text-align: left;
+    text-decoration: none;
+    background: var(--input-bg);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.link-btn:hover {
+    background: var(--accent-color);
+    color: var(--logo-text) !important;
+    border-color: var(--accent-color);
+}
+
+[data-theme="superman"] .link-btn:hover {
+    color: #FFFFFF !important;
+}
+
+.social-footer {
+    display: flex;
+    gap: 8px;
+    margin-top: 5px;
+}
+
+.social-btn {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    padding: 8px;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    border-radius: 4px;
+    color: #FFFFFF;
+}
+
+.fb-color { background: #1877F2; }
+.yt-color { background: #FF0000; }
+
+.main{
+    flex:1;
+    padding:30px;
+    overflow-y:auto;
+}
+
+.section{
+    display:none;
+}
+
+.section.active{
+    display:block;
+}
+
+.section h2{
+    font-size:26px;
+    font-weight:800;
+    margin-bottom:6px;
+    color: var(--text-primary);
+}
+
+.section p{
+    color: var(--text-muted);
+    font-weight: 600;
+    margin-bottom:25px;
+}
+
+.card{
+    background: var(--bg-surface);
+    border-radius:8px;
+    padding:20px;
+    margin-bottom:18px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 15px var(--card-shadow);
+}
+
+.card-title{
+    font-size:14px;
+    font-weight:800;
+    margin-bottom:10px;
+    color: var(--accent-color);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+textarea{
+    width:100%;
+    min-height:110px;
+    border:1px solid var(--border-color);
+    border-radius:6px;
+    padding:14px;
+    font-size:14px;
+    font-weight: 600;
+    line-height:1.6;
+    resize:vertical;
+    background: var(--input-bg);
+    color: var(--text-primary);
+    outline: none;
+}
+
+textarea:focus {
+    border-color: var(--accent-color);
+}
+
+.actions{
+    display:flex;
+    gap:10px;
+    margin-top:12px;
+}
+
+.copy-btn{
+    background: var(--accent-color);
+    color: var(--logo-text);
+    border:none;
+    padding:11px 24px;
+    border-radius:6px;
+    cursor:pointer;
+    font-weight:800;
+    text-transform: uppercase;
+    font-size: 13px;
+}
+
+[data-theme="superman"] .copy-btn {
+    color: #FFFFFF;
+}
+
+.copy-btn:hover{
+    background: var(--accent-hover);
+}
+
+.select-btn{
+    background:transparent;
+    color: var(--text-muted);
+    border:1px solid var(--border-color);
+    padding:11px 20px;
+    border-radius:6px;
+    cursor:pointer;
+    font-weight:700;
+    text-transform: uppercase;
+    font-size: 13px;
+}
+
+.select-btn:hover {
+    background: rgba(148, 163, 184, 0.1);
+    color: var(--text-primary);
+}
+
+.topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:25px;
+}
+
+.search{
+    width:340px;
+    padding:12px 16px;
+    background: var(--bg-surface);
+    border:1px solid var(--border-color);
+    color: var(--text-primary);
+    border-radius:8px;
+    font-size:14px;
+    font-weight:600;
+    outline:none;
+}
+
+.search:focus {
+    border-color: var(--accent-color);
+}
+
+.badge{
+    background: rgba(56, 189, 248, 0.1);
+    color: var(--accent-color);
+    border: 1px solid var(--accent-color);
+    padding:6px 14px;
+    border-radius:4px;
+    font-size:12px;
+    font-weight:800;
+    letter-spacing: 0.5px;
+}
+
+[data-theme="superman"] .badge {
+    background: rgba(220, 38, 38, 0.1);
+}
+
+@media(max-width:940px){
+    .container{
+        flex-direction:column;
+    }
+    .sidebar{
+        width:100%;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+        padding: 15px 20px;
+    }
+    .sidebar-nav {
+        display:flex;
+        overflow-x:auto;
+        gap:10px;
+        padding-bottom: 5px;
+    }
+    .tab-btn{
+        min-width:190px;
+        margin-bottom:0;
+        white-space: nowrap;
+    }
+    .search{
+        width:100%;
+    }
+    .topbar{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <div class="logo">
+        <div class="logo-badge">S</div>
+        <h1>Swift Disposal Hub</h1>
+    </div>
+    <button class="theme-toggle-btn" onclick="toggleTheme()" id="themeBtn">🦸‍♂️ Fly to Metropolis</button>
+</div>
+
+<div class="container">
+
+    <div class="sidebar">
+        <div class="sidebar-nav">
+            <div class="sidebar-section-title">Dispo Framework</div>
+            <button class="tab-btn active" onclick="openTab(event,'flippers')">🔨 Fix & Flip Buyers</button>
+            <button class="tab-btn" onclick="openTab(event,'brrrr')">🚀 BRRRR / Buy & Hold</button>
+            <button class="tab-btn" onclick="openTab(event,'ghosted')">👻 Ghosted Follow-Ups</button>
+            <button class="tab-btn" onclick="openTab(event,'institutional')">🏢 Hedge Funds / Large Scale</button>
+            <button class="tab-btn" onclick="openTab(event,'jv-blast')">🤝 JV Partner Broadcasts</button>
+            <button class="tab-btn" onclick="openTab(event,'text-blasts')">📲 SMS / Speed Blasts</button>
+            <button class="tab-btn" onclick="openTab(event,'urgency')">🔥 Urgency / Price Drops</button>
+        </div>
+
+        <!-- USEFUL LINKS HUB -->
+        <div>
+            <div class="sidebar-section-title">Useful Links</div>
+            <div class="link-stack">
+                <a href="https://swiftie83.github.io/TheSwiftplaybook/" target="_blank" class="link-btn">
+                    📖 Swift Wholesaling Playbook ↗
+                </a>
+                <a href="https://docs.google.com/document/d/1QWwFLUkfi3o2w2SMQVPMJ5NFdWA4Zpcs-36NOcgJgGA/edit?usp=sharing" target="_blank" class="link-btn" style="border-style: dashed; color: var(--accent-color); background: transparent;">
+                    ⚡ Swift Rebuttal Blueprints ↗
+                </a>
+                <a href="https://swiftie83.github.io/Swift-Seller-Negotiation-Dashboard/" target="_blank" class="link-btn">
+                    📊 Seller Negotiation Dashboard ↗
+                </a>
+                <a href="https://swiftie83.github.io/Swiftie83-Swift-Offer-CRM-V5" target="_blank" class="link-btn">
+                    💼 Swift Offer CRM ↗
+                </a>
+            </div>
+        </div>
+
+        <!-- LIVE SCRATCHPAD NOTE SECTION -->
+        <div class="quick-notes-container">
+            <div class="sidebar-section-title">Active Buyer Scratchpad</div>
+            <textarea class="notes-textarea" id="customScratchpad" placeholder="Drop custom buyer terms, lock-out dates, or unique access instructions here..."></textarea>
+            <button class="notes-btn" onclick="copyScratchpad(this)">Copy Dispo Note</button>
+        </div>
+
+        <!-- SOCIAL CONNECTIVITY STACK -->
+        <div>
+            <div class="sidebar-section-title">Community Broadcasts</div>
+            <div class="social-footer">
+                <a href="https://facebook.com/share/g/1AfaCVgUmP" target="_blank" class="social-btn fb-color">Facebook Group</a>
+                <a href="https://www.youtube.com/@swiftequitysolutions" target="_blank" class="social-btn yt-color">YouTube Dispo</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="main">
+
+        <div class="topbar">
+            <input class="search" id="scriptSearch" type="text" placeholder="Search dispo copy..." onkeyup="filterScripts()">
+            <div class="badge" id="badgeIndicator">GOTHAM SECURITY GUARANTEED</div>
+        </div>
+
+        <!-- FIX & FLIP -->
+        <div id="flippers" class="section active">
+            <h2>Fix & Flip Buyers</h2>
+            <p>Target active rehabbers looking for heavy spreads, fast turnarounds, and clear comps.</p>
+            
+            <div class="card">
+                <div class="card-title">Deep Margin Rehab Pitch</div>
+                <textarea id="ff1">🚨 REHABBER SPECIAL! 🚨 We just locked up a high-margin flip property at {{contact.full_address}}. 
+
+• Purchase Price: ${{property.dispo_price}}
+• Estimated ARV: ${{property.arv}}
+• Estimated Repairs: ${{property.repairs}}
+
+This property needs a full cosmetic overhaul but sits in a high-demand neighborhood with rapid velocity and surging comps. Backwards-engineered to guarantee a massive spread for an experienced rehabber. First come, first served. Access details here: {{property.link}}</textarea>
+                <div class="actions">
+                    <button class="copy-btn" onclick="copyText('ff1',this)">Copy</button>
+                    <button class="select-btn" onclick="selectText('ff1')">Select</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">The "Comps Don't Lie" Broadcast</div>
+                <textarea id="ff2">Looking for your next 90-day flip turn? Check out {{contact.full_address}}. We are selling this property at a deep discount. Similar properties within a 0.5-mile radius are flying off the market fully renovated at ${{property.arv}}. Our price is just ${{property.dispo_price}}. Clear runway, clean title, and ready for assignment. Drop your email below or click the link for the full photo drive and comp sheets: {{property.link}}</textarea>
+                <div class="actions">
+                    <button class="copy-btn" onclick="copyText('ff2',this)">Copy</button>
+                    <button class="select-btn" onclick="selectText('ff2')">Select</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- BRRRR / BUY & HOLD -->
+        <div id="brrrr" class="section">
+            <h2>BRRRR & Buy & Hold Investors</h2>
+            <p>Target wealth-builders looking for immediate equity capture, strong cap rates, and flawless refi numbers.</p>
+            
+            <div class="card">
+                <div class="card-title">The Perfect BRRRR Blueprint</div>
+                <textarea id="br1">💰 PERFECT BRRRR CANDIDATE 💰 Stop bidding against retail buyers on the MLS. This off-market deal at {{contact.full_address}} passes the refi test with flying colors.
+
+• Buy In: ${{property.dispo_price}}
+• Estimated Rehab: ${{property.repairs}}
+• All-In Cost: ${{property.all_in_cost}}
+• Appraised ARV: ${{property.arv}}
+• Target Market Rent: ${{property.monthly_rent}}/mo
+
+Pull 100% of your capital back out on the cash-out refinance while leaving positive cash-flow in place. Strong rental submarket with zero vacancy pressure. Cash buyers only. Get the property packet here: {{property.link}}</textarea>
+                <div class="actions">
+                    <button class="copy-btn" onclick="copyText('br1',this)">Copy</button>
+                    <button class="select-btn" onclick="selectText('br1')">Select</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- GHOSTED FOLLOW-UPS -->
+        <div id="ghosted" class="section">
+            <h2>Ghosted Follow-Ups</h2>
+            <p>High-leverage text and email scripts designed to stir up buyers who expressed interest but suddenly went radio silent.</p>
+            
+            <div class="card">
+                <div class="card-title">The "Take It Away" Text (High Response Rate)</div>
+                <textarea id="gh1">Hey {{contact.first_name}}, I'm assuming you passed on {{contact.full_address}}? No problem at all, just wanted to check so I can release the contract to the backup runner. Let me know if I should keep you in mind for the next one in this zip!</textarea>
+                <div class="actions">
+                    <button class="copy-btn" onclick="copyText('gh1',this)">Copy</button>
+                    <button class="select-btn" onclick="selectText('gh1')">Select</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">The Simple "Still Buying?" Check-in</div>
+                <textarea id="gh2">Hey {{contact.first_name}}, are you still looking to pick up projects near {{contact.full_address}} before next month, or have your acquisition plans changed?</textarea>
+                <div class="actions">
+                    <button class="copy-btn" onclick="copyText('gh2',this)">Copy</button>
+                    <button class="select-btn" onclick="selectText('gh2')">Select</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">The Final Walkthrough Lock-Out Notice</div>
+                <textarea id="gh3">Hey {{contact.first_name}}, following up on your initial interest for {{contact.full_address}}. Access is being restricted this afternoon as we finalize execution. If you still want to get a crew in there to inspect, let me know right now. Otherwise, I'll see you on the next deal!</textarea>
+                <div class="actions">
+                    <button class="copy-btn" onclick="copyText('gh3',this)">Copy</button>
+                    <button class="select-btn" onclick="selectText('gh3')">Select</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- INSTITUTIONAL -->
+        <div id="institutional" class="section">
+            <h2>Hedge Funds & Institutional Buyers</h2>
+            <p>Sleek, direct, fluff-free templates for institutional asset managers and fund buyers.</p>
+            
+            <div class="card">
+                <div class="card-title">Institutional Portfolio Criteria Match</div>
+                <textarea id="inst1">Subject: Off-Market Asset Acquisition Opportunity - {{contact.full_address}}
+
+Dear Acquisition Team,
+
+We have verified an off-market single-family asset at {{contact.full_address}} that aligns with institutional buy-box criteria for the {{property.market}} MSA.
+
+• Purchase Price: ${{property.dispo_price}}
+• Built/Year: {{property.year_built}} | SF: {{property.sqft}} | Beds/Baths: {{property.beds}}/{{property.baths}}
+• Projected Net Yield: {{property.projected_yield}}%
+• Market Average Occupancy: {{property.market_occupancy}}%
+
+Title is clear and ready to close via an expedited corporate assignment execution. Inspection reports, full pro-forma financial models, and property access schedules are attached in the secure link below: {{property.link}}</textarea>
+                <div class="actions">
+                    <button class="copy-btn" onclick="copyText('inst1',this)">Copy</button>
+                    <button class="select-btn" onclick="selectText('inst1')">Select</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- JV PARTNERS -->
+        <div id="jv-blast" class="section">
+            <h2>JV Partner Broadcasts</h2>
+            <p>Co-wholesale templates to leverage other investors' buyers lists legally and cleanly.</p>
+            
+            <div class="card">
+                <div class="card-title">Joint Venture Split Pitch</div>
+                <textarea id="jv1">Hey team! I have a highly profitable off-market deal locked up direct-to-seller at {{contact.full_address}}. I control the equitable interest, the contract is clean, and we have a confirmed 30-day closing window. 
+
+I'm looking to partner with a rockstar dispo agent who has an active, vetted cash buyer ready to pull the trigger in this specific zip code. 50/50 split on the wholesale fee. I handle the seller and title communications; you bring the buyer. Do not post this publicly on social channels. Drop your number if you have a real buyer ready to tour this week!</textarea>
+                <div class="actions">
+                    <button class="copy-btn" onclick="copyText('jv1',this)">Copy</button>
+                    <button class="select-btn" onclick="selectText('jv1')">Select</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- TEXT BLASTS -->
+        <div id="text-blasts" class="section">
+            <h2>SMS / Speed Blasts</h2>
+            <p>Short, punchy texts designed to maximize open-rates and trigger rapid responses from your buyer pool.</p>
+            
+            <div class="card">
+                <div class="card-title">The "Pocket List" Text Blast</div>
+                <textarea id="sms1">Hey {{contact.first_name}}, I have a blazing hot off-market property at {{contact.full_address}} completely under market value. Comps are at ${{property.arv}}, asking just ${{property.dispo_price}} cash to close fast. Text me back ASAP if you want first look at the photos before I blast it to the main list!</textarea>
+                <div class="actions">
+                    <button class="copy-btn" onclick="copyText('sms1',this)">Copy</button>
+                    <button class="select-btn" onclick="selectText('sms1')">Select</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- URGENCY / PRICE DROPS -->
+        <div id="urgency" class="section">
+            <h2>Urgency & Price Drops</h2>
+            <p>Force action out of tire-kickers when you need to re-contract or clear a deal before a hard deadline.</p>
+            
+            <div class="card">
+                <div class="card-title">The Motivated Price Cut Blast</div>
+                <textarea id="urg1">⚠️ PRICE REDUCED FOR IMMEDIATE EXECUTION ⚠️ Seller has approved an aggressive price reduction on {{contact.full_address}} to secure a non-contingent cash contract before the weekend. 
+
+Previous Price: ${{property.old_price}}
+🔥 NEW WALK-AWAY PRICE: ${{property.dispo_price}} cash! 🔥
+
+This instantly adds an extra layer of pure equity to your margins. If you looked at this deal before and hesitated, your spread just got cleared out by an extra five figures. EMD must be wired within 24 hours. First signed contract wins: {{property.link}}</textarea>
+                <div class="actions">
+                    <button class="copy-btn" onclick="copyText('urg1',this)">Copy</button>
+                    <button class="select-btn" onclick="selectText('urg1')">Select</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+function toggleTheme() {
+    const body = document.body;
+    const btn = document.getElementById('themeBtn');
+    const badge = document.getElementById('badgeIndicator');
+    
+    if (body.getAttribute('data-theme') === 'superman') {
+        body.removeAttribute('data-theme');
+        btn.innerHTML = '🦸‍♂️ Fly to Metropolis';
+        badge.innerHTML = 'GOTHAM SECURITY GUARANTEED';
+    } else {
+        body.setAttribute('data-theme', 'superman');
+        btn.innerHTML = '🦇 Return to Gotham';
+        badge.innerHTML = 'METROPOLIS TRUTH & EQUITY';
+    }
+}
+
+// Initial Button State Match
+document.addEventListener("DOMContentLoaded", function() {
+    const body = document.body;
+    const btn = document.getElementById('themeBtn');
+    if(body.getAttribute('data-theme') === 'superman') {
+        btn.innerHTML = '🦇 Return to Gotham';
+    } else {
+        btn.innerHTML = '🦸‍♂️ Fly to Metropolis';
+    }
+});
+
+function openTab(evt, tabName){
+    document.getElementById('scriptSearch').value = '';
+    
+    let sections = document.getElementsByClassName("section");
+    for(let i=0; i<sections.length; i++){
+        sections[i].classList.remove("active");
+        let cards = sections[i].getElementsByClassName("card");
+        for(let j=0; j<cards.length; j++){
+            cards[j].style.display = "block";
+        }
+    }
+
+    let tabs = document.getElementsByClassName("tab-btn");
+    for(let i=0; i<tabs.length; i++){
+        tabs[i].classList.remove("active");
+    }
+
+    document.getElementById(tabName).classList.add("active");
+    evt.currentTarget.classList.add("active");
+}
+
+function copyText(id, btn){
+    let text = document.getElementById(id);
+    text.select();
+    text.setSelectionRange(0,99999);
+    navigator.clipboard.writeText(text.value);
+
+    let original = btn.innerHTML;
+    btn.innerHTML = "Copied!";
+    
+    setTimeout(()=>{
+        btn.innerHTML = original;
+    },1500);
+}
+
+function selectText(id){
+    let text = document.getElementById(id);
+    text.focus();
+    text.select();
+}
+
+function copyScratchpad(btn) {
+    let notesText = document.getElementById('customScratchpad');
+    notesText.select();
+    notesText.setSelectionRange(0, 99999);
+    navigator.clipboard.writeText(notesText.value);
+
+    let originalText = btn.innerHTML;
+    btn.innerHTML = "Copied Note!";
+
+    setTimeout(() => {
+        btn.innerHTML = originalText;
+    }, 1500);
+}
+
+function filterScripts() {
+    let input = document.getElementById('scriptSearch');
+    let filter = input.value.toLowerCase();
+    
+    let activeSection = document.querySelector('.section.active');
+    if (!activeSection) return;
+    
+    let cards = activeSection.getElementsByClassName('card');
+
+    for (let i = 0; i < cards.length; i++) {
+        let title = cards[i].getElementsByClassName('card-title')[0].innerText.toLowerCase();
+        let textareaValue = cards[i].getElementsByTagName('textarea')[0].value.toLowerCase();
+        
+        if (title.includes(filter) || textareaValue.includes(filter)) {
+            cards[i].style.display = "";
+        } else {
+            cards[i].style.display = "none";
+        }
+    }
+}
+</script>
+
+</body>
+</html>
