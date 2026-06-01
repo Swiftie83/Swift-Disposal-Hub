@@ -3,38 +3,38 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Swift Dispo Hub</title>
+<title>Swift Dispo Hub & Wholesaling Operations Manual</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 :root {
-    /* BATMAN THEME (Default Dark Mode) */
+    /* SUPERMAN THEME (Default Light Mode / Professional & Clean) */
+    --bg-main: #F4F6FA; 
+    --bg-surface: #FFFFFF; 
+    --border-color: #CBD5E1; 
+    --text-primary: #0F172A; 
+    --text-muted: #475569; 
+    --accent-color: #DC2626; /* Heroic Red Accent */
+    --accent-hover: #B91C1C;
+    --card-shadow: rgba(30, 58, 138, 0.08);
+    --input-bg: #F8FAFC;
+    --logo-bg: #1E3A8A; 
+    --logo-text: #FFFFFF;
+}
+
+[data-theme="batman"] {
+    /* BATMAN THEME (Optional Dark Mode) */
     --bg-main: #0B0F19; /* Gotham Shadow Black */
     --bg-surface: #1E293B; /* Utility Belt Dark Grey */
     --border-color: #334155;
     --text-primary: #F8FAFC;
     --text-muted: #94A3B8;
-    --accent-color: #38BDF8; /* Ice-Blue Neon / High-Tech Tech Blue */
+    --accent-color: #38BDF8; /* Ice-Blue Neon */
     --accent-hover: #0EA5E9;
     --card-shadow: rgba(0, 0, 0, 0.6);
     --input-bg: #0B0F19;
     --logo-bg: #38BDF8;
     --logo-text: #0B0F19;
-}
-
-[data-theme="superman"] {
-    /* SUPERMAN THEME (Light Mode) */
-    --bg-main: #F4F6FA; /* Solitude Sky Tint */
-    --bg-surface: #FFFFFF; /* Pure Clean Light */
-    --border-color: #CBD5E1; 
-    --text-primary: #000000; /* Crisp Black Text for Readability */
-    --text-muted: #1F2937; /* Dark Slate Black for subtext */
-    --accent-color: #DC2626; /* Heroic Cape Red */
-    --accent-hover: #B91C1C;
-    --card-shadow: rgba(30, 58, 138, 0.1);
-    --input-bg: #F8FAFC;
-    --logo-bg: #1E3A8A; /* Metropolis Deep Blue for Badge */
-    --logo-text: #FFFFFF;
 }
 
 *{
@@ -107,11 +107,11 @@ body{
 
 .theme-toggle-btn:hover {
     background: var(--accent-color);
-    color: var(--logo-text);
+    color: #FFFFFF;
 }
 
-[data-theme="superman"] .theme-toggle-btn:hover {
-    color: #FFFFFF;
+[data-theme="batman"] .theme-toggle-btn:hover {
+    color: var(--logo-text);
 }
 
 .container{
@@ -120,7 +120,7 @@ body{
 }
 
 .sidebar{
-    width:320px;
+    width:340px;
     background: var(--bg-surface);
     border-right:1px solid var(--border-color);
     padding:20px;
@@ -128,6 +128,10 @@ body{
     display: flex;
     flex-direction: column;
     gap: 20px;
+    overflow-y: auto;
+    max-height: calc(100vh - 79px);
+    position: sticky;
+    top: 79px;
 }
 
 .sidebar-nav {
@@ -143,7 +147,7 @@ body{
     border-radius:8px;
     margin-bottom:6px;
     cursor:pointer;
-    font-size:14px;
+    font-size:13px;
     font-weight:700;
     color: var(--text-muted);
     display: flex;
@@ -158,11 +162,11 @@ body{
 
 .tab-btn.active{
     background: var(--accent-color);
-    color: var(--logo-text);
+    color: #FFFFFF;
 }
 
-[data-theme="superman"] .tab-btn.active {
-    color: #FFFFFF;
+[data-theme="batman"] .tab-btn.active {
+    color: var(--logo-text);
 }
 
 .sidebar-section-title {
@@ -201,7 +205,7 @@ body{
 .notes-btn {
     width: 100%;
     background: var(--accent-color);
-    color: var(--logo-text);
+    color: #FFFFFF;
     border: none;
     padding: 10px;
     border-radius: 6px;
@@ -212,8 +216,8 @@ body{
     margin-top: 6px;
 }
 
-[data-theme="superman"] .notes-btn {
-    color: #FFFFFF;
+[data-theme="batman"] .notes-btn {
+    color: var(--logo-text);
 }
 
 .notes-btn:hover {
@@ -241,12 +245,24 @@ body{
 
 .link-btn:hover {
     background: var(--accent-color);
-    color: var(--logo-text) !important;
+    color: #FFFFFF !important;
     border-color: var(--accent-color);
 }
 
-[data-theme="superman"] .link-btn:hover {
+[data-theme="batman"] .link-btn:hover {
+    color: var(--logo-text) !important;
+}
+
+.blueprint-red-link {
+    color: #DC2626 !important;
+    border-color: #DC2626 !important;
+    border-style: dashed !important;
+    background: transparent !important;
+}
+.blueprint-red-link:hover {
+    background: #DC2626 !important;
     color: #FFFFFF !important;
+    border-color: #DC2626 !important;
 }
 
 .social-footer {
@@ -302,24 +318,59 @@ body{
 .card{
     background: var(--bg-surface);
     border-radius:8px;
-    padding:20px;
-    margin-bottom:18px;
+    padding:24px;
+    margin-bottom:20px;
     border: 1px solid var(--border-color);
     box-shadow: 0 4px 15px var(--card-shadow);
 }
 
 .card-title{
-    font-size:14px;
+    font-size:15px;
     font-weight:800;
-    margin-bottom:10px;
+    margin-bottom:12px;
     color: var(--accent-color);
     text-transform: uppercase;
     letter-spacing: 0.5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-subtitle {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+    margin-bottom: 12px;
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+.operational-block {
+    background: rgba(0,0,0,0.03);
+    border-left: 4px solid var(--accent-color);
+    padding: 14px;
+    border-radius: 4px;
+    margin-bottom: 14px;
+    font-size: 13px;
+    color: var(--text-primary);
+}
+
+[data-theme="batman"] .operational-block {
+    background: rgba(0,0,0,0.2);
+}
+
+.operational-block ul {
+    margin-left: 20px;
+    margin-top: 6px;
+}
+
+.operational-block li {
+    margin-bottom: 4px;
 }
 
 textarea{
     width:100%;
-    min-height:110px;
+    min-height:130px;
     border:1px solid var(--border-color);
     border-radius:6px;
     padding:14px;
@@ -344,7 +395,7 @@ textarea:focus {
 
 .copy-btn{
     background: var(--accent-color);
-    color: var(--logo-text);
+    color: #FFFFFF;
     border:none;
     padding:11px 24px;
     border-radius:6px;
@@ -354,8 +405,8 @@ textarea:focus {
     font-size: 13px;
 }
 
-[data-theme="superman"] .copy-btn {
-    color: #FFFFFF;
+[data-theme="batman"] .copy-btn {
+    color: var(--logo-text);
 }
 
 .copy-btn:hover{
@@ -403,7 +454,7 @@ textarea:focus {
 }
 
 .badge{
-    background: rgba(56, 189, 248, 0.1);
+    background: rgba(220, 38, 38, 0.08);
     color: var(--accent-color);
     border: 1px solid var(--accent-color);
     padding:6px 14px;
@@ -413,9 +464,19 @@ textarea:focus {
     letter-spacing: 0.5px;
 }
 
-[data-theme="superman"] .badge {
-    background: rgba(220, 38, 38, 0.1);
+[data-theme="batman"] .badge {
+    background: rgba(56, 189, 248, 0.1);
 }
+
+.timeline-day-badge {
+    background: var(--accent-color);
+    color: #FFFFFF;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 800;
+}
+[data-theme="batman"] .timeline-day-badge { color: var(--logo-text); }
 
 @media(max-width:940px){
     .container{
@@ -423,6 +484,8 @@ textarea:focus {
     }
     .sidebar{
         width:100%;
+        position: static;
+        max-height: none;
         border-right: none;
         border-bottom: 1px solid var(--border-color);
         padding: 15px 20px;
@@ -434,7 +497,7 @@ textarea:focus {
         padding-bottom: 5px;
     }
     .tab-btn{
-        min-width:190px;
+        min-width:210px;
         margin-bottom:0;
         white-space: nowrap;
     }
@@ -457,15 +520,20 @@ textarea:focus {
         <div class="logo-badge">S</div>
         <h1>Swift Disposal Hub</h1>
     </div>
-    <button class="theme-toggle-btn" onclick="toggleTheme()" id="themeBtn">🦸‍♂️ Fly to Metropolis</button>
+    <button class="theme-toggle-btn" onclick="toggleTheme()" id="themeBtn">🦇 Ignite Gotham Mode</button>
 </div>
 
 <div class="container">
 
     <div class="sidebar">
         <div class="sidebar-nav">
-            <div class="sidebar-section-title">Dispo Framework</div>
-            <button class="tab-btn active" onclick="openTab(event,'flippers')">🔨 Fix & Flip Buyers</button>
+            <div class="sidebar-section-title">Master Systems</div>
+            <button class="tab-btn active" onclick="openTab(event,'rebuttal-vault')">🛡️ Master Buyer Vault</button>
+            <button class="tab-btn" onclick="openTab(event,'dispo-timeline')">📅 15-Day Dispo Timeline</button>
+            <button class="tab-btn" onclick="openTab(event,'tc-workflow')">⚙️ TC Operations Portal</button>
+
+            <div class="sidebar-section-title">Legacy Copy Engine</div>
+            <button class="tab-btn" onclick="openTab(event,'flippers')">🔨 Fix & Flip Buyers</button>
             <button class="tab-btn" onclick="openTab(event,'brrrr')">🚀 BRRRR / Buy & Hold</button>
             <button class="tab-btn" onclick="openTab(event,'ghosted')">👻 Ghosted Follow-Ups</button>
             <button class="tab-btn" onclick="openTab(event,'institutional')">🏢 Hedge Funds / Large Scale</button>
@@ -474,14 +542,13 @@ textarea:focus {
             <button class="tab-btn" onclick="openTab(event,'urgency')">🔥 Urgency / Price Drops</button>
         </div>
 
-        <!-- USEFUL LINKS HUB -->
         <div>
             <div class="sidebar-section-title">Useful Links</div>
             <div class="link-stack">
                 <a href="https://swiftie83.github.io/TheSwiftplaybook/" target="_blank" class="link-btn">
                     📖 Swift Wholesaling Playbook ↗
                 </a>
-                <a href="https://docs.google.com/document/d/1QWwFLUkfi3o2w2SMQVPMJ5NFdWA4Zpcs-36NOcgJgGA/edit?usp=sharing" target="_blank" class="link-btn" style="border-style: dashed; color: var(--accent-color); background: transparent;">
+                <a href="https://docs.google.com/document/d/1QWwFLUkfi3o2w2SMQVPMJ5NFdWA4Zpcs-36NOcgJgGA/edit?usp=sharing" target="_blank" class="link-btn blueprint-red-link">
                     ⚡ Swift Rebuttal Blueprints ↗
                 </a>
                 <a href="https://swiftie83.github.io/Swift-Seller-Negotiation-Dashboard/" target="_blank" class="link-btn">
@@ -493,14 +560,12 @@ textarea:focus {
             </div>
         </div>
 
-        <!-- LIVE SCRATCHPAD NOTE SECTION -->
         <div class="quick-notes-container">
             <div class="sidebar-section-title">Active Buyer Scratchpad</div>
             <textarea class="notes-textarea" id="customScratchpad" placeholder="Drop custom buyer terms, lock-out dates, or unique access instructions here..."></textarea>
             <button class="notes-btn" onclick="copyScratchpad(this)">Copy Dispo Note</button>
         </div>
 
-        <!-- SOCIAL CONNECTIVITY STACK -->
         <div>
             <div class="sidebar-section-title">Community Broadcasts</div>
             <div class="social-footer">
@@ -513,24 +578,273 @@ textarea:focus {
     <div class="main">
 
         <div class="topbar">
-            <input class="search" id="scriptSearch" type="text" placeholder="Search dispo copy..." onkeyup="filterScripts()">
-            <div class="badge" id="badgeIndicator">GOTHAM SECURITY GUARANTEED</div>
+            <input class="search" id="scriptSearch" type="text" placeholder="Search operational matrices..." onkeyup="filterScripts()">
+            <div class="badge" id="badgeIndicator">METROPOLIS TRUTH & EQUITY</div>
+        </div>
+
+        <!-- TAB: MASTER REBUTTAL VAULT -->
+        <div id="rebuttal-vault" class="section active">
+            <h2>Master Buyer Rebuttal Vault (Anti-Lowballer Matrix)</h2>
+            <p>Data-backed, consultative frameworks designed to address low offers professionally, protect project margins, and maintain healthy business boundaries.</p>
+
+            <div class="sidebar-section-title" style="font-size:14px; margin-bottom:15px; color:var(--text-primary);">1. Addressing Below-Market Offers Professionally</div>
+            
+            <div class="card">
+                <div class="card-title">"Your price is way too high, I need to be $30k lower to make this work."</div>
+                <div class="operational-block">
+                    <strong>Consultative Framework:</strong> Pivot to a collaborative review of the local market data. Ask the investor to walk through their specific line-item metrics so you can verify if their underwriting parameters align with current local trends.
+                </div>
+                <textarea id="reb_buyer_low">I appreciate your offer, and I completely understand the importance of protecting your profit margins on a project. We underwrite our assets using closed, verified sales data within a tight half-mile radius to ensure our numbers are realistic. If you feel there's a $30,000 variance, let’s quickly cross-reference our numbers. Are your general contractors estimating based on custom structural updates, or is there a specific risk factor in the comps that you're factoring in? I want to make sure we're looking at the same data points, because if our baseline numbers are solid, this property is priced perfectly for the market velocity in this pocket.</textarea>
+                <div class="actions"><button class="copy-btn" onclick="copyText('reb_buyer_low',this)">Copy Script</button></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">"Your ARV is completely unrealistic."</div>
+                <div class="operational-block">
+                    <strong>Consultative Framework:</strong> Highlight active market demand and inventory levels. Focus on pending properties and recent premium finishes to demonstrate current retail value trends.
+                </div>
+                <textarea id="reb_buyer_arv">I completely understand your caution, as keeping an eye on true market caps is essential. Let’s look at the active properties in this immediate pocket. If you review the recent closed and pending transactions nearby, you'll see that retail buyers are consistently paying top dollar because local inventory is exceptionally low right now. The ARV we provided reflects a high-quality, modern finish that aligns with what consumers are actively purchasing. Are you planning a standard rental turn or a full retail-grade renovation? A high-end finish will comfortably hit this valuation based on current demand patterns.</textarea>
+                <div class="actions"><button class="copy-btn" onclick="copyText('reb_buyer_arv',this)">Copy Script</button></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">"The property needs double the repairs you estimated."</div>
+                <div class="operational-block">
+                    <strong>Consultative Framework:</strong> Differentiate standard volume investor pricing from retail general contractor rates. Offer solution-driven professional resources to bridge the budget gap.
+                </div>
+                <textarea id="reb_buyer_repairs">I appreciate you sharing those thoughts on the budget. Our repair estimates are built on standardized investor volume pricing—such as typical per-square-foot cosmetic rates and standardized material costs—rather than traditional retail contractor pricing. If your team is coming back with numbers twice as high, it might be due to a comprehensive general contractor markup or localized scheduling constraints. If you like the location and the asset, I can happily introduce you to one of our preferred investor-aligned crews who can provide an efficient, cost-effective quote to help you achieve your desired margins.</textarea>
+                <div class="actions"><button class="copy-btn" onclick="copyText('reb_buyer_repairs',this)">Copy Script</button></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">"I'll buy it, but I want you to drop your assignment fee."</div>
+                <div class="operational-block">
+                    <strong>Consultative Framework:</strong> Clarify our business role and value proposition. Re-center the conversation on the property’s overall acquisition spread, rather than the internal business costs of sourcing it.
+                </div>
+                <textarea id="reb_buyer_fee">I understand your goal is to acquire the property at the best possible price point. However, our company's corporate assignment fee simply represents the value of finding, vetting, and securing off-market opportunities that aren't available on the public market. The primary metric to consider is your all-in acquisition cost relative to the overall market potential. If the purchase price delivers your target profit margins and matches your investment criteria, the internal cost of sourcing the deal shouldn't change that math. We absorb the marketing costs and operational risks so you can focus entirely on executing a successful project.</textarea>
+                <div class="actions"><button class="copy-btn" onclick="copyText('reb_buyer_fee',this)">Copy Script</button></div>
+            </div>
+
+            <div class="sidebar-section-title" style="font-size:14px; margin-bottom:15px; color:var(--text-primary);">2. Qualifying Principals & Protecting Timelines</div>
+
+            <div class="card">
+                <div class="card-title">"Can I get a 10-day inspection period before putting up EMD?"</div>
+                <div class="operational-block">
+                    <strong>Consultative Framework:</strong> Professionally outline off-market transactional guidelines. Reinforce the need for immediate escrow performance to protect contractual commitments.
+                </div>
+                <textarea id="reb_buyer_emd">Because this is an off-market contract structured directly with the seller, we operate under specialized investment parameters rather than traditional retail terms. We complete comprehensive preliminary due diligence and title reviews before bringing an asset to our network. To maintain our commitments to the property owners, we work exclusively with direct principals who can review the data package and place a non-refundable EMD within 24 hours. Are you in a position to move forward with your capital resources today, or do you have any remaining structural questions I can answer right now?</textarea>
+                <div class="actions"><button class="copy-btn" onclick="copyText('reb_buyer_emd',this)">Copy Script</button></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">"I want to walk through the property with my 'partners' 3 more times."</div>
+                <div class="operational-block">
+                    <strong>Consultative Framework:</strong> Establish professional boundaries around scheduling to minimize occupant disruption while supporting thorough investor due diligence.
+                </div>
+                <textarea id="reb_buyer_partners">To maintain an excellent professional relationship with the occupants and respect their schedule, we limit property access to clear, pre-arranged windows. We are more than happy to coordinate one comprehensive, final walkthrough access slot for you. I highly recommend bringing your primary general contractor, partners, and key decision-makers at that time so everyone can evaluate the asset simultaneously. Let’s coordinate a convenient time for your team so we can help you finalize your project planning smoothly.</textarea>
+                <div class="actions"><button class="copy-btn" onclick="copyText('reb_buyer_partners',this)">Copy Script</button></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">"I can't close in 30 days, my hard money lender needs 45 days."</div>
+                <div class="operational-block">
+                    <strong>Consultative Framework:</strong> Emphasize the importance of performance timelines. Offer alternative agile institutional financing options to ensure a seamless closing process.
+                </div>
+                <textarea id="reb_buyer_lender">Our contract with the property owner requires a reliable closing schedule, which is why we ask our network members to verify their ability to close within a standard 30-day window. If your current lender operates on an extended 45-day timeframe, it might cause a conflict with our agreed-upon schedules. To help ensure everything runs smoothly, I can put you in touch with our preferred hard money partners who specialize in off-market transactions and can consistently fund projects within 7 to 10 days. Would you like to review their options to see if we can keep this project on schedule?</textarea>
+                <div class="actions"><button class="copy-btn" onclick="copyText('reb_buyer_lender',this)">Copy Script</button></div>
+            </div>
+        </div>
+
+        <!-- TAB: 15-DAY DISPOSITION TIMELINE -->
+        <div id="dispo-timeline" class="section">
+            <h2>15-Day Disposition Operational Timeline Matrix</h2>
+            <p>The step-by-step operational timeline for managing asset distributions, optimization, and realigning contract terms when necessary.</p>
+
+            <div class="card">
+                <div class="card-title">Day 1 – Create Premium Marketing Package <span class="timeline-day-badge">DAY 1</span></div>
+                <textarea id="d1_ops">👉 ACTION ITEMS:
+• Build Deal Sheet: Log full address, beds/baths, square footage, year built, occupancy state, and clear closing date.
+• Organize Photos/Video: Sort inspection media chronologically into a public Google Drive or Dropbox link (Exterior -> Common Rooms -> Mechanicals -> Line Items).
+• Verify ARV Calculation: ARV × 60% – Repairs – Wholesale fee – Buyer margin buffer (10–15%). Ensure accurate logs are visible.
+• Verify Repairs: Itemize roof, HVAC, foundation, and cosmetic lines into a clean spreadsheet.
+• Upload to CRM: Sync all assets into the Swift CRM and lock parameters.</textarea>
+                <div class="actions"><button class="copy-btn" onclick="copyText('d1_ops',this)">Copy Day 1 Blueprint</button></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Day 2 – Internal SMS/Text Blast Campaign <span class="timeline-day-badge">DAY 2</span></div>
+                <textarea id="d2_ops">👉 ACTION ITEMS:
+• Segment active, vetted cash buyers inside the CRM targeting this specific county/zip code.
+• Push the "Pocket List" Text Blast script out to the top Tier-1 VIP cash buyers.
+• Track text responses in real-time. Immediately flag users requesting lockbox codes, showing dates, or walkthrough access.
+• Call the top 5 buyers who purchased flip projects within a 1-mile radius of the target address over the last 90 days.</textarea>
+                <div class="actions"><button class="copy-btn" onclick="copyText('d2_ops',this)">Copy Day 2 Blueprint</button></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Day 3 – VIP Email Blast Engine Deployment <span class="timeline-day-badge">DAY 3</span></div>
+                <textarea id="d3_ops">👉 ACTION ITEMS:
+• Build a HTML layout email containing the "Deep Margin Rehab Pitch" copy.
+• Embed direct links to the photo drive, layout maps, and property video walkthroughs.
+• Send to the entire investor buyers list.
+• Monitor analytics 2 hours post-send. Extract buyers who opened the email more than 3 times or clicked the media links, and call them directly.</textarea>
+                <div class="actions"><button class="copy-btn" onclick="copyText('d3_ops',this)">Copy Day 3 Blueprint</button></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Day 4 – Investor Networking & Local Facebook Groups <span class="timeline-day-badge">DAY 4</span></div>
+                <textarea id="d4_ops">👉 ACTION ITEMS:
+• Post a compliant, anonymized summary ("Wholesale Flip Opportunity in [Zip Code]") inside regional Real Estate Investor Facebook Groups.
+• Respond to every single "PM me info" comment within 7 minutes. Collect names, emails, telephone numbers, and buying criteria before sharing the property link.
+• Cross-reference local real estate meetup pages and send the opportunity to local group organizers.</textarea>
+                <div class="actions"><button class="copy-btn" onclick="copyText('d4_ops',this)">Copy Day 4 Blueprint</button></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Day 5 – Targeted Cold Calling Local Buyers <span class="timeline-day-badge">DAY 5</span></div>
+                <textarea id="d5_ops">👉 ACTION ITEMS:
+• Pull property records of cash transactions in the immediate neighborhood from the past 6 months using PropStream or BatchLeads.
+• Skip-trace the corporate LLC entities to find the principal phone numbers.
+• Cold call those buyers directly: "Good morning, I noticed you recently completed a transaction over on Oak Street. We just secured an off-market property nearby and wanted to reach out to see if you are planning to expand your investment portfolio in this neighborhood."</textarea>
+                <div class="actions"><button class="copy-btn" onclick="copyText('d5_ops',this)">Copy Day 5 Blueprint</button></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Day 6 & 7 – On-Site Walkthrough Coordination & Follow-Ups <span class="timeline-day-badge">DAYS 6-7</span></div>
+                <textarea id="d67_ops">👉 ACTION ITEMS:
+• Schedule a single, consolidated 1-hour walkthrough window with the seller or tenant. Frame it as our "partners and project managers inspecting structural layout parameters."
+• Coordinate all interested Tier-1 and Tier-2 buyers to arrive within that exact same hour window to create natural scarcity and organic competition.
+• Hand out printed deal sheets. Collect written offers within 4 hours of the walkthrough completion.</textarea>
+                <div class="actions"><button class="copy-btn" onclick="copyText('d67_ops',this)">Copy Day 6-7 Blueprint</button></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Day 8 – Joint Venture (JV) Partner Broadcasts <span class="timeline-day-badge">DAY 8</span></div>
+                <textarea id="d8_ops">👉 ACTION ITEMS:
+• If no direct offer is locked down, initiate co-wholesaling protocols.
+• Contact 3 top-tier local wholesale agents who have verified buyer lists in that specific submarket.
+• Secure a signed JV Agreement ensuring a clean 50/50 split on the wholesale fee before releasing marketing files.
+• Monitor their distribution networks to prevent public social media price spamming.</textarea>
+                <div class="actions"><button class="copy-btn" onclick="copyText('d8_ops',this)">Copy Day 8 Blueprint</button></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Day 9 & 10 – Strategic Price Adjustments & Data Collection <span class="timeline-day-badge">DAYS 9-10</span></div>
+                <textarea id="d910_ops">👉 ACTION ITEMS:
+• Evaluate all feedback gathered from the day 6-7 walkthroughs. Note consistent objections regarding repairs or layout issues.
+• Deploy a controlled price adjustment across premium buyer tracks to stimulate interest.
+• Compile a list of written contractor repair overruns to serve as formal documentation if a seller renegotiation becomes necessary later in the week.</textarea>
+                <div class="actions"><button class="copy-btn" onclick="copyText('d910_ops',this)">Copy Day 9-10 Blueprint</button></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Day 11 & 12 – The Renegotiation Window & Realignment <span class="timeline-day-badge">DAYS 11-12</span></div>
+                <div class="card-subtitle">🚨 CRITICAL TRACK: Trigger renegotiations during this window while your inspection or due diligence contingencies are fully active.</div>
+                <textarea id="d1112_ops">👉 ACTION ITEMS & FRAMEWORKS:
+• The "Data-Backed Realignment" Protocol: Contact the seller to update them on structural or mechanical inspection data that diverged from the initial baseline layout.
+• Script: "Hello [Seller Name], our project management team completed their comprehensive structural layout review. While the foundation parameters look stable, our contractors uncovered localized roofing and plumbing deficiencies totaling $14,000 that fall outside our standard cosmetic repair budget. To ensure our underwriting remains sound and we can close within our 30-day timeline, we need to realign our contract price to $XX,XXX so we can absorb these structural line items."
+
+💡 RENEGOTIATION TIPS & TRICKS:
+1. Always Blame the Contractor/Partner: Maintain your position as the seller's supportive ally. Frame the price adjustment as a strict requirement from your "underwriting board," "funding partners," or "third-party contractor quotes" rather than a personal choice.
+2. Provide Visual Evidence: Send copies of written repair estimates alongside clear, time-stamped photographs of the flagged items (e.g., HVAC heat exchangers, older wiring, roof wear). Sellers find it difficult to argue with clear physical data.
+3. Offer the "Speed vs. Price" Trade-off: Remind the seller that canceling the transaction means putting the home back on the market, starting over with retail inspections, and resuming daily carrying costs. Realigning the contract price allows them to secure a guaranteed 30-day closing.
+4. Keep the Wholesale Fee Intact: Use the buyer margin buffer (10-15%) or localized contractor quotes to justify the discount to the seller. Never offer to reduce your corporate wholesale fee up front; protect your spread by correcting the baseline purchase price instead.</textarea>
+                <div class="actions"><button class="copy-btn" onclick="copyText('d1112_ops',this)">Copy Day 11-12 Blueprint</button></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Day 13 & 14 – Hard Ghosted Follow-Ups & Backup Buyers <span class="timeline-day-badge">DAYS 13-14</span></div>
+                <textarea id="d1314_ops">👉 ACTION ITEMS:
+• Execute the "Take It Away" text script to all buyers who went silent during negotiations.
+• Contact secondary backup runners and JV brokers to push for final commitments.
+• Verify with the Transaction Coordinator if any buyers are experiencing funding delays, and adjust terms accordingly.</textarea>
+                <div class="actions"><button class="copy-btn" onclick="copyText('d1314_ops',this)">Copy Day 13-14 Blueprint</button></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Day 15 – Hard Contingency Execution & Contract Pivot <span class="timeline-day-badge">DAY 15</span></div>
+                <textarea id="d15_ops">👉 ACTION ITEMS:
+• If the property remains completely unsold on Day 15, trigger our safety contingency protocol.
+• Option A: Execute the final Price Realignment Addendum agreed upon during the Day 11-12 window.
+• Option B: Pivot the transaction to a Subject-To or Seller Financing structure to appeal to creative buy-and-hold investors.
+• Option C: If the seller refuses to adjust terms and the inspection reveals unmarketable defects, execute our contractual inspection cancellation clause within the allowed legal timeline to protect our earnest money deposit.</textarea>
+                <div class="actions"><button class="copy-btn" onclick="copyText('d15_ops',this)">Copy Day 15 Blueprint</button></div>
+            </div>
+        </div>
+
+        <!-- TAB: TC WORKFLOW PORTAL -->
+        <div id="tc-workflow" class="section">
+            <h2>Transaction Coordinator (TC) Operational Portal</h2>
+            <p>The clean step-by-step corporate workflow covering title clearance, customer communication, escrow, and closing management.</p>
+
+            <div class="card">
+                <div class="card-title">Phase 1: Pre-Closing & Escrow Ingestion Matrix</div>
+                <div class="operational-block">
+                    <strong>Standard Operating Procedure:</strong> Complete this checklist within 48 business hours of receiving a signed Purchase and Sale Agreement.
+                </div>
+                <textarea id="tc_p1">✔️ OPEN ESCROW/TITLE: Forward the fully executed Purchase and Sale Agreement to our preferred title company escrow officer immediately. Request an active escrow file number.
+✔️ SUBMIT CONTRACTS: Ensure all addenda, corporate LLC certificates, and operational disclosures are attached to the title ingestion email.
+✔️ VERIFY EARNEST MONEY: Confirm our corporate Earnest Money Deposit (EMD) is wired to the title escrow account within the required timeframe. Secure a copy of the wire receipt.
+✔️ OBTAIN SELLER DOCUMENTS: Request copies of the seller's government-issued photo IDs, underlying mortgage account details, and any current property management leases.
+✔️ VERIFY OWNERSHIP: Review the initial title report to confirm that the individual who signed the contract is the sole legal owner listed on the property deed.
+✔️ COORDINATE ACCESS: Confirm the location of lockboxes, secure access codes, and verify showing instructions with the seller or tenant.
+✔️ WEEKLY UPDATES: Send a structured status update email to the seller every Tuesday morning, and a separate update to the buyer every Thursday afternoon to keep all parties aligned.</textarea>
+                <div class="actions"><button class="copy-btn" onclick="copyText('tc_p1',this)">Copy Phase 1 Matrix</button></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Phase 2: Meticulous Title Resolution Protocols</div>
+                <div class="operational-block">
+                    <strong>Standard Operating Procedure:</strong> Review the preliminary title commitment file immediately upon receipt to flag and address any title defects.
+                </div>
+                <textarea id="tc_p2">✔️ CLOUDED TITLE PROCEDURES: If unrecorded deeds, missing heirs, or unresolved historic transfers are flagged, coordinate directly with the title officer to locate death certificates, quitclaim documents, or affidavits of heirship.
+✔️ PROBATE PROCEDURES: Ensure the estate administrator has active letters of administration and explicit court authorization to sell real estate assets before scheduling a closing.
+✔️ LIENS & JUDGMENTS: Order official payoff statements for any recorded mechanics' liens, IRS tax liens, or personal judgments. Ensure these amounts are listed on the settlement sheet to be cleared directly from the seller's proceeds.
+✔️ MUNICIPAL VIOLATIONS & TAXES: Check for open building code violations or delinquent property taxes. Coordinate with local municipal departments to obtain final payoff statements.
+✔️ HOA BALANCES: Order an official HOA estoppel certificate to verify and resolve any outstanding association dues, transfer fees, or open violation balances before closing.</textarea>
+                <div class="actions"><button class="copy-btn" onclick="copyText('tc_p2',this)">Copy Phase 2 Matrix</button></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Phase 3: Buyer Assignment Management Pipeline</div>
+                <div class="operational-block">
+                    <strong>Standard Operating Procedure:</strong> Lock in the end-buyer's commitment contractually and secure non-refundable escrow funds.
+                </div>
+                <textarea id="tc_p3">✔️ ASSIGNMENT AGREEMENT: Draft and secure signatures on the formal Assignment of Contract Agreement. Ensure the wholesale fee is clearly itemized.
+✔️ BUYER DEPOSIT PROCEDURES: Require the end-buyer to wire a non-refundable Earnest Money Deposit (minimum $5,000 or 10% of purchase price) to the title escrow account within 24 business hours of signing. Flag the file as active only after the title company confirms receipt.
+✔️ FUNDING VERIFICATION: Request a current bank proof-of-funds statement or a confirmed closing loan commitment letter from their hard money lender.
+✔️ TIMELINE TRACKING: Monitor the buyer's inspection and financing contingency deadlines daily. Send automated reminders 48 hours prior to any contingency expirations.</textarea>
+                <div class="actions"><button class="copy-btn" onclick="copyText('tc_p3',this)">Copy Phase 3 Matrix</button></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Phase 4: Closing Execution & Funding Protocols</div>
+                <div class="operational-block">
+                    <strong>Standard Operating Procedure:</strong> Finalize all figures, confirm the property's condition, and coordinate the secure transfer of funds.
+                </div>
+                <textarea id="tc_p4">✔️ SETTLEMENT STATEMENT REVIEW: Review the preliminary ALTA/Settlement Statement at least 48 hours before closing. Cross-reference all numbers: verify our wholesale fee is accurately accounted for, closing costs are allocated correctly per the contract, and all prior liens are set to be cleared.
+✔️ FINAL WALKTHROUGH PROCEDURES: Coordinate a final walkthrough inspection for the end-buyer to verify the property's condition and ensure no new damage has occurred since signing.
+✔️ CLOSING COORDINATION: Schedule formal signing appointments for the seller and buyer. Use mobile notaries if either party requires a remote closing.
+✔️ WIRE CONFIRMATION PROCESS: Track the buyer's incoming closing funds wire. Once the title company confirms funding and records the deed, ensure our wholesale fee wire is sent directly to the Swift corporate bank account.
+✔️ POST-CLOSING FOLLOW-UP: Confirm the seller received their net proceeds wire. Ensure the buyer receives all keys and access codes. Request a professional review from both parties, and archive the transaction file in the CRM.</textarea>
+                <div class="actions"><button class="copy-btn" onclick="copyText('tc_p4',this)">Copy Phase 4 Matrix</button></div>
+            </div>
         </div>
 
         <!-- FIX & FLIP -->
-        <div id="flippers" class="section active">
+        <div id="flippers" class="section">
             <h2>Fix & Flip Buyers</h2>
-            <p>Target active rehabbers looking for heavy spreads, fast turnarounds, and clear comps.</p>
+            <p>Target active rehabbers looking for strong margins, efficient turnarounds, and clear comps.</p>
             
             <div class="card">
                 <div class="card-title">Deep Margin Rehab Pitch</div>
-                <textarea id="ff1">🚨 REHABBER SPECIAL! 🚨 We just locked up a high-margin flip property at {{contact.full_address}}. 
+                <textarea id="ff1">Good morning, we have verified an excellent off-market investment opportunity located at {{contact.full_address}}.
 
 • Purchase Price: ${{property.dispo_price}}
 • Estimated ARV: ${{property.arv}}
 • Estimated Repairs: ${{property.repairs}}
 
-This property needs a full cosmetic overhaul but sits in a high-demand neighborhood with rapid velocity and surging comps. Backwards-engineered to guarantee a massive spread for an experienced rehabber. First come, first served. Access details here: {{property.link}}</textarea>
+This asset presents strong margin potential for a renovation project and is located in a high-demand submarket with rapid historical sales velocity. Underwritten to ensure a healthy equity spread. You can view full property parameters and pictures here: {{property.link}}</textarea>
                 <div class="actions">
                     <button class="copy-btn" onclick="copyText('ff1',this)">Copy</button>
                     <button class="select-btn" onclick="selectText('ff1')">Select</button>
@@ -539,7 +853,7 @@ This property needs a full cosmetic overhaul but sits in a high-demand neighborh
 
             <div class="card">
                 <div class="card-title">The "Comps Don't Lie" Broadcast</div>
-                <textarea id="ff2">Looking for your next 90-day flip turn? Check out {{contact.full_address}}. We are selling this property at a deep discount. Similar properties within a 0.5-mile radius are flying off the market fully renovated at ${{property.arv}}. Our price is just ${{property.dispo_price}}. Clear runway, clean title, and ready for assignment. Drop your email below or click the link for the full photo drive and comp sheets: {{property.link}}</textarea>
+                <textarea id="ff2">Hello, if you are looking for your next 90-day renovation project, please take a look at {{contact.full_address}}. We have secured this property at a meaningful discount. Fully renovated homes within a half-mile radius are performing excellently, with retail values averaging ${{property.arv}}. Our wholesale pricing is positioned at ${{property.dispo_price}} to ensure built-in value. Title is clear and ready for seamless assignment. Please click the link for full access to the photo folders and underwriting files: {{property.link}}</textarea>
                 <div class="actions">
                     <button class="copy-btn" onclick="copyText('ff2',this)">Copy</button>
                     <button class="select-btn" onclick="selectText('ff2')">Select</button>
@@ -550,19 +864,19 @@ This property needs a full cosmetic overhaul but sits in a high-demand neighborh
         <!-- BRRRR / BUY & HOLD -->
         <div id="brrrr" class="section">
             <h2>BRRRR & Buy & Hold Investors</h2>
-            <p>Target wealth-builders looking for immediate equity capture, strong cap rates, and flawless refi numbers.</p>
+            <p>Target wealth-builders looking for immediate equity capture, strong cap rates, and clean refi numbers.</p>
             
             <div class="card">
                 <div class="card-title">The Perfect BRRRR Blueprint</div>
-                <textarea id="br1">💰 PERFECT BRRRR CANDIDATE 💰 Stop bidding against retail buyers on the MLS. This off-market deal at {{contact.full_address}} passes the refi test with flying colors.
+                <textarea id="br1">Hello, we have a strong candidate for a BRRRR strategy located at {{contact.full_address}}. This off-market property offers excellent fundamentals for building long-term equity.
 
-• Buy In: ${{property.dispo_price}}
+• Purchase Price: ${{property.dispo_price}}
 • Estimated Rehab: ${{property.repairs}}
 • All-In Cost: ${{property.all_in_cost}}
 • Appraised ARV: ${{property.arv}}
 • Target Market Rent: ${{property.monthly_rent}}/mo
 
-Pull 100% of your capital back out on the cash-out refinance while leaving positive cash-flow in place. Strong rental submarket with zero vacancy pressure. Cash buyers only. Get the property packet here: {{property.link}}</textarea>
+The property numbers are exceptionally well-balanced to support a successful cash-out refinance while maintaining healthy monthly cash flow. Please review the comprehensive transaction file here: {{property.link}}</textarea>
                 <div class="actions">
                     <button class="copy-btn" onclick="copyText('br1',this)">Copy</button>
                     <button class="select-btn" onclick="selectText('br1')">Select</button>
@@ -573,11 +887,11 @@ Pull 100% of your capital back out on the cash-out refinance while leaving posit
         <!-- GHOSTED FOLLOW-UPS -->
         <div id="ghosted" class="section">
             <h2>Ghosted Follow-Ups</h2>
-            <p>High-leverage text and email scripts designed to stir up buyers who expressed interest but suddenly went radio silent.</p>
+            <p>Professional follow-up touchpoints designed to comfortably re-engage buyers who previously showed active project interest.</p>
             
             <div class="card">
                 <div class="card-title">The "Take It Away" Text (High Response Rate)</div>
-                <textarea id="gh1">Hey {{contact.first_name}}, I'm assuming you passed on {{contact.full_address}}? No problem at all, just wanted to check so I can release the contract to the backup runner. Let me know if I should keep you in mind for the next one in this zip!</textarea>
+                <textarea id="gh1">Hello {{contact.first_name}}, I wanted to follow up briefly to see if you have decided to pass on {{contact.full_address}}? No problem at all if it's not the right fit; I just want to ensure I can open the contract to our secondary backup buyers. Please let me know if we should keep you in mind for future opportunities in this area.</textarea>
                 <div class="actions">
                     <button class="copy-btn" onclick="copyText('gh1',this)">Copy</button>
                     <button class="select-btn" onclick="selectText('gh1')">Select</button>
@@ -586,7 +900,7 @@ Pull 100% of your capital back out on the cash-out refinance while leaving posit
 
             <div class="card">
                 <div class="card-title">The Simple "Still Buying?" Check-in</div>
-                <textarea id="gh2">Hey {{contact.first_name}}, are you still looking to pick up projects near {{contact.full_address}} before next month, or have your acquisition plans changed?</textarea>
+                <textarea id="gh2">Hello {{contact.first_name}}, are you still actively looking to acquire investment properties near {{contact.full_address}} for your portfolio, or have your criteria changed recently?</textarea>
                 <div class="actions">
                     <button class="copy-btn" onclick="copyText('gh2',this)">Copy</button>
                     <button class="select-btn" onclick="selectText('gh2')">Select</button>
@@ -595,7 +909,7 @@ Pull 100% of your capital back out on the cash-out refinance while leaving posit
 
             <div class="card">
                 <div class="card-title">The Final Walkthrough Lock-Out Notice</div>
-                <textarea id="gh3">Hey {{contact.first_name}}, following up on your initial interest for {{contact.full_address}}. Access is being restricted this afternoon as we finalize execution. If you still want to get a crew in there to inspect, let me know right now. Otherwise, I'll see you on the next deal!</textarea>
+                <textarea id="gh3">Hello {{contact.first_name}}, following up on your inquiry for {{contact.full_address}}. We are preparing to wrap up our scheduled access windows as we move to finalize execution terms this afternoon. If you would still like to have a contractor inspect the layout, please let me know shortly so I can secure a slot for you.</textarea>
                 <div class="actions">
                     <button class="copy-btn" onclick="copyText('gh3',this)">Copy</button>
                     <button class="select-btn" onclick="selectText('gh3')">Select</button>
@@ -636,9 +950,9 @@ Title is clear and ready to close via an expedited corporate assignment executio
             
             <div class="card">
                 <div class="card-title">Joint Venture Split Pitch</div>
-                <textarea id="jv1">Hey team! I have a highly profitable off-market deal locked up direct-to-seller at {{contact.full_address}}. I control the equitable interest, the contract is clean, and we have a confirmed 30-day closing window. 
+                <textarea id="jv1">Hello partners, we have successfully locked up a premium off-market opportunity direct-to-seller at {{contact.full_address}}. Equitable interest is secured under a clean contract with a confirmed 30-day closing window.
 
-I'm looking to partner with a rockstar dispo agent who has an active, vetted cash buyer ready to pull the trigger in this specific zip code. 50/50 split on the wholesale fee. I handle the seller and title communications; you bring the buyer. Do not post this publicly on social channels. Drop your number if you have a real buyer ready to tour this week!</textarea>
+We are looking to collaborate with an active local disposition professional who has a qualified cash buyer ready to deploy capital in this specific zip code. We operate on a standard 50/50 split of the assignment fee. Our team handles title management and seller interactions entirely. Please reach out directly if you have a qualified principal buyer ready to review the property folders this week.</textarea>
                 <div class="actions">
                     <button class="copy-btn" onclick="copyText('jv1',this)">Copy</button>
                     <button class="select-btn" onclick="selectText('jv1')">Select</button>
@@ -649,11 +963,11 @@ I'm looking to partner with a rockstar dispo agent who has an active, vetted cas
         <!-- TEXT BLASTS -->
         <div id="text-blasts" class="section">
             <h2>SMS / Speed Blasts</h2>
-            <p>Short, punchy texts designed to maximize open-rates and trigger rapid responses from your buyer pool.</p>
+            <p>Short, polished notifications designed to optimize open rates and prompt timely responses from your buyer pool.</p>
             
             <div class="card">
                 <div class="card-title">The "Pocket List" Text Blast</div>
-                <textarea id="sms1">Hey {{contact.first_name}}, I have a blazing hot off-market property at {{contact.full_address}} completely under market value. Comps are at ${{property.arv}}, asking just ${{property.dispo_price}} cash to close fast. Text me back ASAP if you want first look at the photos before I blast it to the main list!</textarea>
+                <textarea id="sms1">Hello {{contact.first_name}}, we have an off-market investment opportunity at {{contact.full_address}} priced well below standard market value. Comps are at ${{property.arv}} and our asking price is set at ${{property.dispo_price}} for a clean cash closing. Please let me know if you would like early access to the photo drive before we release it to our broader list.</textarea>
                 <div class="actions">
                     <button class="copy-btn" onclick="copyText('sms1',this)">Copy</button>
                     <button class="select-btn" onclick="selectText('sms1')">Select</button>
@@ -664,16 +978,18 @@ I'm looking to partner with a rockstar dispo agent who has an active, vetted cas
         <!-- URGENCY / PRICE DROPS -->
         <div id="urgency" class="section">
             <h2>Urgency & Price Drops</h2>
-            <p>Force action out of tire-kickers when you need to re-contract or clear a deal before a hard deadline.</p>
+            <p>Professional updates to encourage timely action when you adjust contract pricing parameters.</p>
             
             <div class="card">
                 <div class="card-title">The Motivated Price Cut Blast</div>
-                <textarea id="urg1">⚠️ PRICE REDUCED FOR IMMEDIATE EXECUTION ⚠️ Seller has approved an aggressive price reduction on {{contact.full_address}} to secure a non-contingent cash contract before the weekend. 
+                <textarea id="urg1">⚠️ PROPERTY PARAMETER UPDATE - PRICE ADJUSTMENT ⚠️ 
 
-Previous Price: ${{property.old_price}}
-🔥 NEW WALK-AWAY PRICE: ${{property.dispo_price}} cash! 🔥
+We have received approval for a final price reduction on our off-market opportunity at {{contact.full_address}} to secure a non-contingent cash contract before the upcoming weekend.
 
-This instantly adds an extra layer of pure equity to your margins. If you looked at this deal before and hesitated, your spread just got cleared out by an extra five figures. EMD must be wired within 24 hours. First signed contract wins: {{property.link}}</textarea>
+• Previous Price: ${{property.old_price}}
+• NEW OFFERING PRICE: ${{property.dispo_price}} cash
+
+This pricing adjustment adds immediate equity value to the acquisition file. If you previously evaluated this property, this adjustment significantly enhances the net yield potential. Standard non-refundable EMD is required within 24 hours of execution. Review full details here: {{property.link}}</textarea>
                 <div class="actions">
                     <button class="copy-btn" onclick="copyText('urg1',this)">Copy</button>
                     <button class="select-btn" onclick="selectText('urg1')">Select</button>
@@ -690,27 +1006,16 @@ function toggleTheme() {
     const btn = document.getElementById('themeBtn');
     const badge = document.getElementById('badgeIndicator');
     
-    if (body.getAttribute('data-theme') === 'superman') {
+    if (body.getAttribute('data-theme') === 'batman') {
         body.removeAttribute('data-theme');
-        btn.innerHTML = '🦸‍♂️ Fly to Metropolis';
-        badge.innerHTML = 'GOTHAM SECURITY GUARANTEED';
-    } else {
-        body.setAttribute('data-theme', 'superman');
-        btn.innerHTML = '🦇 Return to Gotham';
+        btn.innerHTML = '🦇 Ignite Gotham Mode';
         badge.innerHTML = 'METROPOLIS TRUTH & EQUITY';
+    } else {
+        body.setAttribute('data-theme', 'batman');
+        btn.innerHTML = '👑 Fly to Metropolis';
+        badge.innerHTML = 'GOTHAM SECURITY GUARANTEED';
     }
 }
-
-// Initial Button State Match
-document.addEventListener("DOMContentLoaded", function() {
-    const body = document.body;
-    const btn = document.getElementById('themeBtn');
-    if(body.getAttribute('data-theme') === 'superman') {
-        btn.innerHTML = '🦇 Return to Gotham';
-    } else {
-        btn.innerHTML = '🦸‍♂️ Fly to Metropolis';
-    }
-});
 
 function openTab(evt, tabName){
     document.getElementById('scriptSearch').value = '';
@@ -735,6 +1040,7 @@ function openTab(evt, tabName){
 
 function copyText(id, btn){
     let text = document.getElementById(id);
+    text.focus();
     text.select();
     text.setSelectionRange(0,99999);
     navigator.clipboard.writeText(text.value);
@@ -778,7 +1084,8 @@ function filterScripts() {
 
     for (let i = 0; i < cards.length; i++) {
         let title = cards[i].getElementsByClassName('card-title')[0].innerText.toLowerCase();
-        let textareaValue = cards[i].getElementsByTagName('textarea')[0].value.toLowerCase();
+        let textareas = cards[i].getElementsByTagName('textarea');
+        let textareaValue = textareas.length > 0 ? textareas[0].value.toLowerCase() : '';
         
         if (title.includes(filter) || textareaValue.includes(filter)) {
             cards[i].style.display = "";
