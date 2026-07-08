@@ -533,6 +533,7 @@ textarea:focus {
             <button class="tab-btn" onclick="openTab(event,'tc-workflow')">⚙️ TC Operations Portal</button>
 
             <div class="sidebar-section-title">Legacy Copy Engine</div>
+            <button class="tab-btn" onclick="openTab(event,'cashbuyer-sms')">📲 Cash Buyer SMS Matrix</button>
             <button class="tab-btn" onclick="openTab(event,'flippers')">🔨 Fix & Flip Buyers</button>
             <button class="tab-btn" onclick="openTab(event,'brrrr')">🚀 BRRRR / Buy & Hold</button>
             <button class="tab-btn" onclick="openTab(event,'ghosted')">👻 Ghosted Follow-Ups</button>
@@ -828,6 +829,358 @@ textarea:focus {
 ✔️ WIRE CONFIRMATION PROCESS: Track the buyer's incoming closing funds wire. Once the title company confirms funding and records the deed, ensure our wholesale fee wire is sent directly to the Swift corporate bank account.
 ✔️ POST-CLOSING FOLLOW-UP: Confirm the seller received their net proceeds wire. Ensure the buyer receives all keys and access codes. Request a professional review from both parties, and archive the transaction file in the CRM.</textarea>
                 <div class="actions"><button class="copy-btn" onclick="copyText('tc_p4',this)">Copy Phase 4 Matrix</button></div>
+            </div>
+        </div>
+
+        <!-- TAB: CASH BUYER SMS MATRIX -->
+        <div id="cashbuyer-sms" class="section">
+            <h2>Cash Buyer SMS Matrix</h2>
+            <p>Direct outreach scripts configured for quick client interaction, filtering, and buy-box confirmation[cite: 1].</p>
+
+            <div class="sidebar-section-title" style="font-size:14px; margin-bottom:15px; color:var(--text-primary);">New Deal / Before Blast</div>
+
+            <div class="card">
+                <div class="card-title">Text 1</div>
+                <textarea id="cbsms_1">Hey {{contact.first_name}}, I just got a tax lien property under contract. Before I blast it out, would you be interested in taking a first look?</textarea>
+                <div class="actions"><button class="copy-btn" onclick="copyText('cbsms_1',this)">Copy</button></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Text 2</div>
+                <textarea id="cbsms_2">Hey {{contact.first_name}}, I just locked up an off-market deal. Want me to send it to you before everyone else sees it?</textarea>
+                <div class="actions"><button class="copy-btn" onclick="copyText('cbsms_2',this)">Copy</button></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Text 3</div>
+                <textarea id="cbsms_3">Hey {{contact.first_name}}, I have a property that just came available. Before I send it to my full buyer list, would you like the details?</textarea>
+                <div class="actions"><button class="copy-btn" onclick="copyText('cbsms_3',this)">Copy</button></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Text 4</div>
+                <textarea id="cbsms_4">Hey {{contact.first_name}}, I think I found one that might fit your buying criteria. Want me to send it over?</textarea>
+                <div class="actions"><button class="copy-btn" onclick="copyText('cbsms_4',this)">Copy</button></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Text 5</div>
+                <textarea id="cbsms_5">Hey {{contact.first_name}}, I have a new investment opportunity that should move fast. Interested before I blast it out?</textarea>
+                <div class="actions"><button class="copy-btn" onclick="copyText('cbsms_5',this)">Copy</button></div>
+            </div>
+
+            <div class="sidebar-section-title" style="font-size:14px; margin-bottom:15px; color:var(--text-primary);">Looking for a Specific Buyer</div>
+
+            <div class="card">
+                <div class="card-title">Text 6</div>
+                <textarea id="cbsms_6">Hey {{contact.first_name}}, I'm looking for a buyer who doesn't mind a full rehab. Is that something you'd consider?</textarea>
+                <div class="actions"><button class="copy-btn" onclick="copyText('cbsms_6',this)">Copy</button></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Text 7</div>
+                <textarea id="cbsms_7">Hey {{contact.first_name}}, are you still buying fix-and-flips, or are you mainly focused on rentals now?</textarea>
+                <div class="actions"><button class="copy-btn" onclick="copyText('cbsms_7',this)">Copy</button></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Text 8</div>
+                <textarea id="cbsms_8">Hey {{contact.first_name}}, would you consider buying a property with foundation work if the numbers made sense?</textarea>
+                <div class="actions"><button class="copy-btn" onclick="copyText('cbsms_8',this)">Copy</button></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Text 9</div>
+                <textarea id="cbsms_9">Hey {{contact.first_name}}, are you open to tenant-occupied properties, or only vacant homes?</textarea>
+                <div class="actions"><button class="copy-btn" onclick="copyText('cbsms_9',this)">Copy</button></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Text 10</div>
+                <textarea id="cbsms_10">Hey {{contact.first_name}}, do you buy fire-damaged or heavy rehab properties?</textarea>
+                <div class="actions"><button class="copy-btn" onclick="copyText('cbsms_10',this)">Copy</button></div>
+            </div>
+
+            <div class="sidebar-section-title" style="font-size:14px; margin-bottom:15px; color:var(--text-primary);">Cash Ready</div>
+
+            <div class="card">
+                <div class="card-title">Text 11</div>
+                <textarea id="cbsms_11">Hey {{contact.first_name}}, if I brought you the right deal today, are you in a position to close quickly?</textarea>
+                <div class="actions"><button class="copy-btn" onclick="copyText('cbsms_11',this)">Copy</button></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Text 12</div>
+                <textarea id="cbsms_12">Hey {{contact.first_name}}, are you actively deploying cash right now, or just looking?</textarea>
+                <div class="actions"><button class="copy-btn" onclick="copyText('cbsms_12',this)">Copy</button></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Text 13</div>
+                <textarea id="cbsms_13">Hey {{contact.first_name}}, do you have funds ready for another investment this month?</textarea>
+                <div class="actions"><button class="copy-btn" onclick="copyText('cbsms_13',this)">Copy</button></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Text 14</div>
+                <textarea id="cbsms_14">Hey {{contact.first_name}}, if the numbers worked, how fast could you close?</textarea>
+                <div class="actions"><button class="copy-btn" onclick="copyText('cbsms_14',this)">Copy</button></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Text 15</div>
+                <textarea id="cbsms_15">Hey {{contact.first_name}}, are you looking to pick up another property before the end of the month?</textarea>
+                <div class="actions"><button class="copy-btn" onclick="copyText('cbsms_15',this)">Copy</button></div>
+            </div>
+
+            <div class="sidebar-section-title" style="font-size:14px; margin-bottom:15px; color:var(--text-primary);">Buy Box Questions</div>
+
+            <div class="card">
+                <div class="card-title">Text 16</div>
+                <textarea id="cbsms_16">Hey {{contact.first_name}}, what's your ideal purchase price these days?</textarea>
+                <div class="actions"><button class="copy-btn" onclick="copyText('cbsms_16',this)">Copy</button></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Text 17</div>
+                <textarea id="cbsms_17">Hey {{contact.first_name}}, what ZIP codes are you buying in right now?</textarea>
+                <div class="actions"><button class="copy-btn" onclick="copyText('cbsms_17',this)">Copy</button></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Text 18</div>
+                <textarea id="cbsms_18">Hey {{contact.first_name}}, are there any areas you're aggressively buying in?</textarea>
+                <div class="actions"><button class="copy-btn" onclick="copyText('cbsms_18',this)">Copy</button></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Text 19</div>
+                <textarea id="cbsms_19">Hey {{contact.first_name}}, what's your maximum rehab budget before you pass on a deal?</textarea>
+                <div class="actions"><button class="copy-btn" onclick="copyText('cbsms_19',this)">Copy</button></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Text 20</div>
+                <textarea id="cbsms_20">Hey {{contact.first_name}}, what kind of properties are you looking for most right now?</textarea>
+                <div class="actions"><button class="copy-btn" onclick="copyText('cbsms_20',this)">Copy</button></div>
+            </div>
+
+            <div class="sidebar-section-title" style="font-size:14px; margin-bottom:15px; color:var(--text-primary);">Exclusive / VIP</div>
+
+            <div class="card">
+                <div class="card-title">Text 21</div>
+                <textarea id="cbsms_21">Hey {{contact.first_name}}, I'm putting together a short list of serious buyers that get deals before anyone else. Want me to add you?</textarea>
+                <div class="actions"><button class="copy-btn" onclick="copyText('cbsms_21',this)">Copy</button></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Text 22</div>
+                <textarea id="cbsms_22">Hey {{contact.first_name}}, would you like first access to our off-market deals before they're publicly sent out?</textarea>
+                <div class="actions"><button class="copy-btn" onclick="copyText('cbsms_22',this)">Copy</button></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Text 23</div>
+                <textarea id="cbsms_23">Hey {{contact.first_name}}, I usually send my best deals to a handful of buyers first. Want to be on that list?</textarea>
+                <div class="actions"><button class="copy-btn" onclick="copyText('cbsms_23',this)">Copy</button></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Text 24</div>
+                <textarea id="cbsms_24">Hey {{contact.first_name}}, are you interested in receiving exclusive off-market opportunities before the public blast?</textarea>
+                <div class="actions"><button class="copy-btn" onclick="copyText('cbsms_24',this)">Copy</button></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Text 25</div>
+                <textarea id="cbsms_25">Hey {{contact.first_name}}, would early access to our deals be valuable for you?</textarea>
+                <div class="actions"><button class="copy-btn" onclick="copyText('cbsms_25',this)">Copy</button></div>
+            </div>
+
+            <div class="sidebar-section-title" style="font-size:14px; margin-bottom:15px; color:var(--text-primary);">Follow-Up</div>
+
+            <div class="card">
+                <div class="card-title">Text 26</div>
+                <textarea id="cbsms_26">Hey {{contact.first_name}}, just wanted to check in. Are you still actively buying investment properties?</textarea>
+                <div class="actions"><button class="copy-btn" onclick="copyText('cbsms_26',this)">Copy</button></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Text 27</div>
+                <textarea id="cbsms_27">Hey {{contact.first_name}}, it's been a while since we connected. Are you still in the market for off-market deals?</textarea>
+                <div class="actions"><button class="copy-btn" onclick="copyText('cbsms_27',this)">Copy</button></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Text 28</div>
+                <textarea id="cbsms_28">Hey {{contact.first_name}}, I don't want to keep sending deals if you're no longer buying. Are you still active?</textarea>
+                <div class="actions"><button class="copy-btn" onclick="copyText('cbsms_28',this)">Copy</button></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Text 29</div>
+                <textarea id="cbsms_29">Hey {{contact.first_name}}, have your buying criteria changed recently?</textarea>
+                <div class="actions"><button class="copy-btn" onclick="copyText('cbsms_29',this)">Copy</button></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Text 30</div>
+                <textarea id="cbsms_30">Hey {{contact.first_name}}, quick question—what's one type of deal you're hoping to find this year?</textarea>
+                <div class="actions"><button class="copy-btn" onclick="copyText('cbsms_30',this)">Copy</button></div>
+            </div>
+
+            <div class="sidebar-section-title" style="font-size:14px; margin-bottom:15px; color:var(--text-primary);">Bonus "FOMO" Texts</div>
+
+            <div class="card">
+                <div class="card-title">Bonus 1</div>
+                <textarea id="cbsms_b1">Hey {{contact.first_name}}, one of our buyers backed out this morning. Before I remarket the deal, would you like to take a look?</textarea>
+                <div class="actions"><button class="copy-btn" onclick="copyText('cbsms_b1',this)">Copy</button></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Bonus 2</div>
+                <textarea id="cbsms_b2">Hey {{contact.first_name}}, I have a deal that hasn't hit our buyer list yet. Want first dibs?</textarea>
+                <div class="actions"><button class="copy-btn" onclick="copyText('cbsms_b2',this)">Copy</button></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Bonus 3</div>
+                <textarea id="cbsms_b3">Hey {{contact.first_name}}, I only have a couple buyers in mind for this one. Would you like me to send it over?</textarea>
+                <div class="actions"><button class="copy-btn" onclick="copyText('cbsms_b3',this)">Copy</button></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Bonus 4</div>
+                <textarea id="cbsms_b4">Hey {{contact.first_name}}, are you looking for another deal this week? I may have one that fits.</textarea>
+                <div class="actions"><button class="copy-btn" onclick="copyText('cbsms_b4',this)">Copy</button></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Bonus 5</div>
+                <textarea id="cbsms_b5">Hey {{contact.first_name}}, if I found you a deal with at least $40k in potential spread, would you want to see it?</textarea>
+                <div class="actions"><button class="copy-btn" onclick="copyText('cbsms_b5',this)">Copy</button></div>
+            </div>
+
+            <div class="sidebar-section-title" style="font-size:14px; margin-bottom:15px; color:var(--text-primary);">Cash Buyer Outreach (Merge Fields Ver.)</div>
+
+            <div class="card">
+                <div class="card-title">Template 1: Cash Buyer Intro</div>
+                <textarea id="cbsms_t1">Hi {{contact.first_name}}, this is {{sender.first_name}} with {{sender.company}}. We have an off-market property near {{contact.full_address}} that may fit your buying criteria. Interested if I send the details?</textarea>
+                <div class="actions"><button class="copy-btn" onclick="copyText('cbsms_t1',this)">Copy</button></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Template 2: New Deal Alert</div>
+                <textarea id="cbsms_t2">Hi {{contact.first_name}}, this is {{sender.first_name}} with {{sender.company}}. We just locked up another off-market deal near {{contact.full_address}}. Looking for your next investment?</textarea>
+                <div class="actions"><button class="copy-btn" onclick="copyText('cbsms_t2',this)">Copy</button></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Template 3: Quick Question</div>
+                <textarea id="cbsms_t3">Hi {{contact.first_name}}, this is {{sender.first_name}} with {{sender.company}}. Are you still actively buying properties around {{contact.full_address}}? I have something you may like.</textarea>
+                <div class="actions"><button class="copy-btn" onclick="copyText('cbsms_t3',this)">Copy</button></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Template 4: Investor Check-In</div>
+                <textarea id="cbsms_t4">Hi {{contact.first_name}}, this is {{sender.first_name}} with {{sender.company}}. Just checking if you're still buying off-market deals near {{contact.full_address}}. I'd love to add you to our VIP list.</textarea>
+                <div class="actions"><button class="copy-btn" onclick="copyText('cbsms_t4',this)">Copy</button></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Template 5: Buying Criteria</div>
+                <textarea id="cbsms_t5">Hi {{contact.first_name}}, this is {{sender.first_name}} with {{sender.company}}. Are you looking for flips, rentals, or both near {{contact.full_address}}? We source off-market deals weekly.</textarea>
+                <div class="actions"><button class="copy-btn" onclick="copyText('cbsms_t5',this)">Copy</button></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Template 6: Off-Market Deals</div>
+                <textarea id="cbsms_t6">Hi {{contact.first_name}}, this is {{sender.first_name}} with {{sender.company}}. We specialize in discounted off-market properties near {{contact.full_address}}. Can I send you our latest opportunity?</textarea>
+                <div class="actions"><button class="copy-btn" onclick="copyText('cbsms_t6',this)">Copy</button></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Template 7: Cash Buyer Network</div>
+                <textarea id="cbsms_t7">Hi {{contact.first_name}}, this is {{sender.first_name}} with {{sender.company}}. We're expanding our cash buyer network near {{contact.full_address}}. Are you still purchasing this year?</textarea>
+                <div class="actions"><button class="copy-btn" onclick="copyText('cbsms_t7',this)">Copy</button></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Template 8: Exclusive Opportunity</div>
+                <textarea id="cbsms_t8">Hi {{contact.first_name}}, this is {{sender.first_name}} with {{sender.company}}. Before we blast our newest deal, I wanted to see if you'd like first access. It's near {{contact.full_address}}.</textarea>
+                <div class="actions"><button class="copy-btn" onclick="copyText('cbsms_t8',this)">Copy</button></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Template 9: Deal Before The Market</div>
+                <textarea id="cbsms_t9">Hi {{contact.first_name}}, this is {{sender.first_name}} with {{sender.company}}. We have an off-market investment near {{contact.full_address}} before it reaches our full buyer list. Interested?</textarea>
+                <div class="actions"><button class="copy-btn" onclick="copyText('cbsms_t9',this)">Copy</button></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Template 10: Active Investor?</div>
+                <textarea id="cbsms_t10">Hi {{contact.first_name}}, this is {{sender.first_name}} with {{sender.company}}. Are you still actively buying investment properties near {{contact.full_address}}? I may have a good fit.</textarea>
+                <div class="actions"><button class="copy-btn" onclick="copyText('cbsms_t10',this)">Copy</button></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Template 11: Looking for Buyers</div>
+                <textarea id="cbsms_t11">Hi {{contact.first_name}}, this is {{sender.first_name}} with {{sender.company}}. We have several off-market deals coming up near {{contact.full_address}}. Can I keep you in the loop?</textarea>
+                <div class="actions"><button class="copy-btn" onclick="copyText('cbsms_t11',this)">Copy</button></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Template 12: Next Flip</div>
+                <textarea id="cbsms_t12">Hi {{contact.first_name}}, this is {{sender.first_name}} with {{sender.company}}. Looking for your next flip near {{contact.full_address}}? I have an off-market property that just became available.</textarea>
+                <div class="actions"><button class="copy-btn" onclick="copyText('cbsms_t12',this)">Copy</button></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Template 13: Rental Investor</div>
+                <textarea id="cbsms_t13">Hi {{contact.first_name}}, this is {{sender.first_name}} with {{sender.company}}. If you're adding rentals near {{contact.full_address}}, I have an off-market opportunity worth considering.</textarea>
+                <div class="actions"><button class="copy-btn" onclick="copyText('cbsms_t13',this)">Copy</button></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Template 14: First Look</div>
+                <textarea id="cbsms_t14">Hi {{contact.first_name}}, this is {{sender.first_name}} with {{sender.company}}. Giving a few preferred buyers first look at a new deal near {{contact.full_address}}. Want the numbers?</textarea>
+                <div class="actions"><button class="copy-btn" onclick="copyText('cbsms_t14',this)">Copy</button></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Template 15: Under Market Value</div>
+                <textarea id="cbsms_t15">Hi {{contact.first_name}}, this is {{sender.first_name}} with {{sender.company}}. We have an off-market property near {{contact.full_address}} priced below market. Interested in the details?</textarea>
+                <div class="actions"><button class="copy-btn" onclick="copyText('cbsms_t15',this)">Copy</button></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Template 16: Quick Deal</div>
+                <textarea id="cbsms_t16">Hi {{contact.first_name}}, this is {{sender.first_name}} with {{sender.company}}. I have a discounted investment property near {{contact.full_address}} that should move fast. Want me to send it over?</textarea>
+                <div class="actions"><button class="copy-btn" onclick="copyText('cbsms_t16',this)">Copy</button></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Template 17: Expanding Our List</div>
+                <textarea id="cbsms_t17">Hi {{contact.first_name}}, this is {{sender.first_name}} with {{sender.company}}. We're looking for serious cash buyers near {{contact.full_address}}. Are you still buying?</textarea>
+                <div class="actions"><button class="copy-btn" onclick="copyText('cbsms_t17',this)">Copy</button></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Template 18: Fast Closing</div>
+                <textarea id="cbsms_t18">Hi {{contact.first_name}}, this is {{sender.first_name}} with {{sender.company}}. We have a seller ready for a quick close on an off-market property near {{contact.full_address}}. Interested?</textarea>
+                <div class="actions"><button class="copy-btn" onclick="copyText('cbsms_t18',this)">Copy</button></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Template 19: Investment Opportunity</div>
+                <textarea id="cbsms_t19">Hi {{contact.first_name}}, this is {{sender.first_name}} with {{sender.company}}. I think I have an investment opportunity near {{contact.full_address}} that matches what many of our buyers are looking for.</textarea>
+                <div class="actions"><button class="copy-btn" onclick="copyText('cbsms_t19',this)">Copy</button></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Template 20: Two-Minute Chat</div>
+                <textarea id="cbsms_t20">Hi {{contact.first_name}}, this is {{sender.first_name}} with {{sender.company}}. I wanted to see if you're still buying off-market properties near {{contact.full_address}}. Let me know if we can chat for 2 minutes today.</textarea>
+                <div class="actions"><button class="copy-btn" onclick="copyText('cbsms_t20',this)">Copy</button></div>
             </div>
         </div>
 
